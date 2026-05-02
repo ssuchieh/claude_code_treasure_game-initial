@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(Stop-Process *)",
+      "PowerShell(Stop-Process *)",
+      "Bash(grep -E \"\\\\.\\(js|ts|py|go\\)$\")"
+    ]
+  }
+}
