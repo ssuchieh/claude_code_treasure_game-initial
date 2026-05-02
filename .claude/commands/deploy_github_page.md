@@ -7,7 +7,32 @@ Follow these steps exactly:
 Run these checks in parallel:
 - `git --version` — must be installed
 - `gh --version` — GitHub CLI; if missing, tell the user to run `! winget install GitHub.cli` then re-run this command
-- `gh auth status` — must be authenticated; if not, tell the user to run `! gh auth login` then re-run this command
+- `gh auth status` — must be authenticated; if not, follow the login instructions below then re-run this command
+
+### If not logged in to GitHub CLI
+
+Tell the user:
+
+> You are not logged in to GitHub. Follow these steps to authenticate:
+>
+> **Option A — Login via browser (recommended):**
+> Run the following in the prompt:
+> ```
+> ! gh auth login
+> ```
+> Then select:
+> - GitHub.com
+> - HTTPS
+> - Yes (authenticate Git with GitHub credentials)
+> - Login with a web browser
+>
+> A one-time code will appear — copy it, press Enter, and paste the code in the browser page that opens.
+>
+> **Option B — Login with a Personal Access Token:**
+> 1. Go to https://github.com/settings/tokens and create a token with `repo` and `read:org` scopes.
+> 2. Run `! gh auth login` and choose "Paste an authentication token" when prompted.
+>
+> Once logged in, re-run `/deploy_github_page`.
 
 ## 2. Initialize git repo (if needed)
 
